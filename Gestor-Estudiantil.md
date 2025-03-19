@@ -115,48 +115,48 @@ El sistema final  nos permitirá:
 - Cumplir con los atributos de calidad priorizados.
 
 # 7. Código de Ejemplo (Backend - Python)
-class Estudiante:
+   class Estudiante:
     def __init__(self, id, nombre, edad):
         self.id = id
         self.nombre = nombre
         self.edad = edad
 
-class GestorEstudiantes:
+   class GestorEstudiantes:
     def __init__(self):
         self.estudiantes = []
 
-    def agregar_estudiante(self, nombre, edad):
+      def agregar_estudiante(self, nombre, edad):
         id = len(self.estudiantes) + 1
         estudiante = Estudiante(id, nombre, edad)
         self.estudiantes.append(estudiante)
 
-    def buscar_por_nombre(self, nombre):
+      def buscar_por_nombre(self, nombre):
         return [e for e in self.estudiantes if nombre.lower() in e.nombre.lower()]
 
-    def ordenar_por_edad(self, ascendente=True):
+      def ordenar_por_edad(self, ascendente=True):
         return sorted(self.estudiantes, key=lambda e: e.edad, reverse=not ascendente)
 
-    def eliminar_estudiante(self, id):
+      def eliminar_estudiante(self, id):
         self.estudiantes = [e for e in self.estudiantes if e.id != id]
 
 # 8. Instrucciones de Uso
-##Agregar Estudiante:
+## 1.Agregar Estudiante:
 
 - Ingresar nombre y edad.
 
 - El sistema asignará un ID automáticamente.
 
-##Buscar Estudiante:
+## 2.Buscar Estudiante:
 
 - Ingresar nombre o ID.
 
 - El sistema mostrará los resultados.
 
-##Ordenar Estudiantes:
+## 3.Ordenar Estudiantes:
 
 - Seleccionar criterio (nombre o edad) y orden (ascendente/descendente).
 
-##Eliminar Estudiante:
+## 4.Eliminar Estudiante:
 
 - Ingresar ID del estudiante.
 
