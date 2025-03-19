@@ -93,7 +93,7 @@ Prioridad | Atributo | Descripción
 **Criterios de Aceptación:**
 - El sistema debe solicitar confirmación antes de eliminar.
 
-#5. ASR (Architecturally Significant Requirements)
+# 5. ASR (Architecturally Significant Requirements)
 ID | Descripción
 -- | --
 ASR1 | Escalabilidad: Manejar un crecimiento futuro sin cambios significativos.
@@ -101,7 +101,7 @@ ASR2 | Rendimiento: Búsquedas y ordenamientos eficientes con grandes volúmenes
 ASR3 | Seguridad: Protección de datos contra accesos no autorizados.
 ASR4 | Mantenibilidad: Código modular y bien documentado.
 
-#6. Producto Final
+# 6. Producto Final
 El sistema final  nos permitirá:
 
 - Agregar, buscar y eliminar estudiantes.
@@ -114,7 +114,7 @@ El sistema final  nos permitirá:
 
 - Cumplir con los atributos de calidad priorizados.
 
-#7. Código de Ejemplo (Backend - Python)
+# 7. Código de Ejemplo (Backend - Python)
 class Estudiante:
     def __init__(self, id, nombre, edad):
         self.id = id
@@ -139,7 +139,7 @@ class GestorEstudiantes:
     def eliminar_estudiante(self, id):
         self.estudiantes = [e for e in self.estudiantes if e.id != id]
 
-#8. Instrucciones de Uso
+# 8. Instrucciones de Uso
 ##Agregar Estudiante:
 
 - Ingresar nombre y edad.
