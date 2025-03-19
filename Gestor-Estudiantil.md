@@ -115,7 +115,9 @@ El sistema final  nos permitirá:
 - Cumplir con los atributos de calidad priorizados.
 
 # 7. Código de Ejemplo (Backend - Js)
-  class Estudiante {
+
+{code}
+class Estudiante {
     constructor(id, nombre, edad) {
         this.id = id;
         this.nombre = nombre;
@@ -150,6 +152,7 @@ class GestorEstudiantes {
         this.estudiantes = this.estudiantes.filter(estudiante => estudiante.id !== id);
     }
 }
+{code}
 
 # 8. Instrucciones de Uso
 ## 1. Agregar Estudiante:
