@@ -23,3 +23,143 @@ RNF4 | El sistema debe estar disponible el 99% del tiempo.
 RNF5 | Los datos de los estudiantes deben estar protegidos.
 RNF6 | El código debe ser modular y bien documentado.
 
+# 2. Atributos de Calidad
+Prioridad | Atributo | Descripción
+-- | -- | --
+1 | Eficiencia | Optimizar el rendimiento de búsquedas y ordenamientos.
+2 | Escalabilidad | Diseñar para manejar un crecimiento futuro.
+3 | Usabilidad | Interfaz sencilla y accesible para usuarios no técnicos.
+4 | Mantenibilidad | Código modular y bien documentado.
+5 | Seguridad | Protección de datos de estudiantes.
+
+
+# 3. Arquitectura y Diseño
+## 3.1 Diagrama de Arquitectura
+| Capa de Presentación | Capa de Lógica de Negocio | Capa de Datos (Base de Datos) |
+|----------------------|---------------------------|-------------------------------|
+| La interfaz de usuario y la interacción con el usuario. | Contiene las reglas y procesos que definen cómo se maneja la información y cómo se ejecutan las operaciones dentro de la aplicación. | Se encarga del almacenamiento y la gestión de la información. Aquí se encuentran las bases de datos y los mecanismos para acceder y manipular los datos. |
+
+### Interacción entre Capas
+- **Capa de Presentación** <--> **Capa de Lógica de Negocio**: La capa de presentación envía solicitudes a la capa de lógica de negocio y recibe respuestas para mostrar al usuario.
+- **Capa de Lógica de Negocio** <--> **Capa de Datos**: La capa de lógica de negocio interactúa con la capa de datos para realizar operaciones de lectura y escritura en la base de datos.
+
+
+## 3.2 Tecnologías
+- Frontend: HTML, CSS, JavaScript (React o Angular).
+
+- Backend: Python (Flask/Django), Java (Spring), o Node.js.
+
+- Base de Datos: SQLite (pequeña escala) o PostgreSQL (escalabilidad).
+
+- Almacenamiento en Memoria: Redis (optimización de búsquedas).
+
+## 3.3 Patrones de Diseño
+- Singleton: Para la conexión a la base de datos.
+
+- Strategy: Para algoritmos de ordenamiento.
+
+- Observer: Para notificar cambios en la lista.
+
+# 4. Historias de Usuario
+## 4.1 Agregar Estudiante
+**Como** profesor,
+**Quiero** agregar un nuevo estudiante,
+**Para** mantener actualizada la lista.
+
+**Criterios de Aceptación:**
+- El sistema debe permitir ingresar nombre y edad.
+- El sistema debe asignar un ID único automáticamente.
+## 4.2 Buscar Estudiante
+**Como** administrador,
+**Quiero** buscar un estudiante por nombre,
+**Para** acceder a su información.
+
+**Criterios de Aceptación:**
+- El sistema debe mostrar resultados en menos de 1 segundo.
+##4.3 Ordenar Estudiantes por Edad
+
+**Como** profesor,
+**Quiero** ordenar la lista de estudiantes por edad,
+**Para** organizar actividades.
+
+**Criterios de Aceptación:**
+- El sistema debe permitir ordenar ascendente y descendentemente.
+
+##4.4 Eliminar Estudiante
+**Como** administrador,
+**Quiero** eliminar un estudiante,
+**Para** mantener la lista actualizada.
+
+**Criterios de Aceptación:**
+- El sistema debe solicitar confirmación antes de eliminar.
+
+#5. ASR (Architecturally Significant Requirements)
+ID | Descripción
+-- | --
+ASR1 | Escalabilidad: Manejar un crecimiento futuro sin cambios significativos.
+ASR2 | Rendimiento: Búsquedas y ordenamientos eficientes con grandes volúmenes.
+ASR3 | Seguridad: Protección de datos contra accesos no autorizados.
+ASR4 | Mantenibilidad: Código modular y bien documentado.
+
+#6. Producto Final
+El sistema final  nos permitirá:
+
+- Agregar, buscar y eliminar estudiantes.
+
+- Ordenar estudiantes por nombre o edad.
+
+- Exportar la lista en formato CSV.
+
+- Ser escalable y eficiente.
+
+- Cumplir con los atributos de calidad priorizados.
+
+#7. Código de Ejemplo (Backend - Python)
+class Estudiante:
+    def __init__(self, id, nombre, edad):
+        self.id = id
+        self.nombre = nombre
+        self.edad = edad
+
+class GestorEstudiantes:
+    def __init__(self):
+        self.estudiantes = []
+
+    def agregar_estudiante(self, nombre, edad):
+        id = len(self.estudiantes) + 1
+        estudiante = Estudiante(id, nombre, edad)
+        self.estudiantes.append(estudiante)
+
+    def buscar_por_nombre(self, nombre):
+        return [e for e in self.estudiantes if nombre.lower() in e.nombre.lower()]
+
+    def ordenar_por_edad(self, ascendente=True):
+        return sorted(self.estudiantes, key=lambda e: e.edad, reverse=not ascendente)
+
+    def eliminar_estudiante(self, id):
+        self.estudiantes = [e for e in self.estudiantes if e.id != id]
+
+#8. Instrucciones de Uso
+##Agregar Estudiante:
+
+- Ingresar nombre y edad.
+
+- El sistema asignará un ID automáticamente.
+
+##Buscar Estudiante:
+
+- Ingresar nombre o ID.
+
+- El sistema mostrará los resultados.
+
+##Ordenar Estudiantes:
+
+- Seleccionar criterio (nombre o edad) y orden (ascendente/descendente).
+
+##Eliminar Estudiante:
+
+- Ingresar ID del estudiante.
+
+- Confirmar la eliminación.
+
+
