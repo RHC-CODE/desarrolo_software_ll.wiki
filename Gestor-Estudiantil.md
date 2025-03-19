@@ -1,4 +1,5 @@
-1.1 Requerimientos Funcionales
+# 1. Requerimientos
+## 1.1 Requerimientos Funcionales
 ID | Descripción
 -- | --
 RF1 | Registrar nuevos estudiantes con nombre y edad.
