@@ -114,49 +114,61 @@ El sistema final  nos permitirá:
 
 - Cumplir con los atributos de calidad priorizados.
 
-# 7. Código de Ejemplo (Backend - Python)
-   class Estudiante:
-    def __init__(self, id, nombre, edad):
-        self.id = id
-        self.nombre = nombre
-        self.edad = edad
+# 7. Código de Ejemplo (Backend - Js)
+  class Estudiante {
+    constructor(id, nombre, edad) {
+        this.id = id;
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+}
 
-   class GestorEstudiantes:
-    def __init__(self):
-        self.estudiantes = []
+class GestorEstudiantes {
+    constructor() {
+        this.estudiantes = [];
+    }
 
-      def agregar_estudiante(self, nombre, edad):
-        id = len(self.estudiantes) + 1
-        estudiante = Estudiante(id, nombre, edad)
-        self.estudiantes.append(estudiante)
+    agregarEstudiante(nombre, edad) {
+        const id = this.estudiantes.length + 1;
+        const estudiante = new Estudiante(id, nombre, edad);
+        this.estudiantes.push(estudiante);
+    }
 
-      def buscar_por_nombre(self, nombre):
-        return [e for e in self.estudiantes if nombre.lower() in e.nombre.lower()]
+    buscarPorNombre(nombre) {
+        return this.estudiantes.filter(estudiante =>
+            estudiante.nombre.toLowerCase().includes(nombre.toLowerCase())
+        );
+    }
 
-      def ordenar_por_edad(self, ascendente=True):
-        return sorted(self.estudiantes, key=lambda e: e.edad, reverse=not ascendente)
+    ordenarPorEdad(ascendente = true) {
+        return this.estudiantes.sort((a, b) =>
+            ascendente ? a.edad - b.edad : b.edad - a.edad
+        );
+    }
 
-      def eliminar_estudiante(self, id):
-        self.estudiantes = [e for e in self.estudiantes if e.id != id]
+    eliminarEstudiante(id) {
+        this.estudiantes = this.estudiantes.filter(estudiante => estudiante.id !== id);
+    }
+}
 
 # 8. Instrucciones de Uso
-## 1.Agregar Estudiante:
+## 1. Agregar Estudiante:
 
 - Ingresar nombre y edad.
 
 - El sistema asignará un ID automáticamente.
 
-## 2.Buscar Estudiante:
+## 2. Buscar Estudiante:
 
 - Ingresar nombre o ID.
 
 - El sistema mostrará los resultados.
 
-## 3.Ordenar Estudiantes:
+## 3. Ordenar Estudiantes:
 
 - Seleccionar criterio (nombre o edad) y orden (ascendente/descendente).
 
-## 4.Eliminar Estudiante:
+## 4. Eliminar Estudiante:
 
 - Ingresar ID del estudiante.
 
