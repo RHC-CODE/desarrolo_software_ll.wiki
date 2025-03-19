@@ -1,3 +1,19 @@
+# problema 
+
+Un grupo de trabajo ha identificado la necesidad de gestionar la información de los estudiantes en un salón de clases, Actualmente, el registro y la organización de los datos se realizan manualmente, lo que dificulta la búsqueda y el ordenamiento de los estudiantes según diferentes criterios.
+ 
+se reguiere una solución que permita almacenar un listado de estudiantes, en el cual cada estudiante tiene un nombre y una edad. Además, el sistema debe permitir agregar nuevos estudiantes, buscar estudiantes en la lista y ordenarlos según criterios específicos.
+El equipo de desarrollo deberá definir los aspectos clave de la solución, tales como:
+- Requerimientos funcionales y no funcionales.
+- Atributos de calidad a priorizar.
+- Arquitectura de software y decisiones de diseño.
+-  Historias de usuario que representen las interacciones clave.
+- ASR (Architecturally Significant Requirements) que impacten la arquitectura de la solución.
+- El producto final deberá ser capaz de manejar la gestión de estudiantes de manera eficiente y escalable, considerando las mejores prácticas de diseño y desarrollo.
+
+
+
+
 # 1. Requerimientos
 ## 1.1 Requerimientos Funcionales
 ID | Descripción
