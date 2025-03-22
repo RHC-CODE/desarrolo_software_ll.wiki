@@ -85,6 +85,7 @@ Prioridad | Atributo | Descripción
 **Criterios de Aceptación:**
 - El sistema debe permitir ingresar nombre y edad.
 - El sistema debe asignar un ID único automáticamente.
+
 ## 4.2 Buscar Estudiante
 **Como** administrador,
 **Quiero** buscar un estudiante por nombre,
@@ -92,7 +93,8 @@ Prioridad | Atributo | Descripción
 
 **Criterios de Aceptación:**
 - El sistema debe mostrar resultados en menos de 1 segundo.
-##4.3 Ordenar Estudiantes por Edad
+
+## 4.3 Ordenar Estudiantes por Edad
 
 **Como** profesor,
 **Quiero** ordenar la lista de estudiantes por edad,
@@ -101,7 +103,7 @@ Prioridad | Atributo | Descripción
 **Criterios de Aceptación:**
 - El sistema debe permitir ordenar ascendente y descendentemente.
 
-##4.4 Eliminar Estudiante
+## 4.4 Eliminar Estudiante
 **Como** administrador,
 **Quiero** eliminar un estudiante,
 **Para** mantener la lista actualizada.
