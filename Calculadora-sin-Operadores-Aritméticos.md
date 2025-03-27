@@ -22,15 +22,16 @@ RF06 | Pruebas unitarias y funcionales
 RF07 | Versionamiento con Git
 
 ## Atributos de Calidad Priorizados
-Fiabilidad: Resultados matemáticamente precisos
 
-Usabilidad: Interfaz clara y fácil de usar
+  Fiabilidad: Resultados matemáticamente precisos
 
-Mantenibilidad: Código bien estructurado y documentado
+  Usabilidad: Interfaz clara y fácil de usar
 
-Extensibilidad: Fácil adición de nuevas funcionalidades
+  Mantenibilidad: Código bien estructurado y documentado
 
-Robustez: Manejo adecuado de entradas inválidas y casos extremos
+  Extensibilidad: Fácil adición de nuevas funcionalidades
+
+  Robustez: Manejo adecuado de entradas inválidas y casos extremos
 
 
 ## Definición de ASR's
