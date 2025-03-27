@@ -58,7 +58,7 @@ Respuesta: Muestra mensaje de error y continúa funcionando
 
 Medida: 100% disponibilidad durante interacción
 
-### ### 3. Escenario de Modificación
+###  3. Escenario de Modificación
 Estímulo: Requerimiento para añadir operación de potencia
 
 Respuesta: Nueva operación implementable en <15 minutos
@@ -74,7 +74,7 @@ Operaciones encapsuladas en funciones independientes
 
 Beneficios: Facilita mantenimiento y extensión
 
-### ### Validación de entradas:
+### Validación de entradas:
 
 Implementación robusta para prevenir errores
 
