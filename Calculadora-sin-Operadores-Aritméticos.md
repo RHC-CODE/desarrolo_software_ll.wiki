@@ -21,79 +21,71 @@ RF05 | Documentación adecuada
 RF06 | Pruebas unitarias y funcionales
 RF07 | Versionamiento con Git
 
-## Atributos de Calidad Priorizados
+# 2. Atributos de Calidad Priorizados
 
-  Fiabilidad: Resultados matemáticamente precisos
+*   **Fiabilidad**: Resultados matemáticamente precisos
 
-  Usabilidad: Interfaz clara y fácil de usar
+*   **Usabilidad**: Interfaz clara y fácil de usar
 
-  Mantenibilidad: Código bien estructurado y documentado
+*   **Mantenibilidad**: Código bien estructurado y documentado
 
-  Extensibilidad: Fácil adición de nuevas funcionalidades
+*   **Extensibilidad**: Fácil adición de nuevas funcionalidades
 
-  Robustez: Manejo adecuado de entradas inválidas y casos extremos
-
-
-## Definición de ASR's
-Enfoque modular:
-
-Cada operación encapsulada en su propia función
-
-Facilita mantenimiento y extensión
-
-Impacto: Estructura de código organizada en componentes independientes
+*   **Robustez**: Manejo adecuado de entradas inválidas y casos extremos
 
 
-## Escenarios de Calidad
-### 1. Escenario de Rendimiento
-Estímulo: Usuario ingresa números de 10 dígitos
+# 3. Definición de ASR's
+ **Enfoque modular:** Cada operación encapsulada en su propia función Facilita mantenimiento y extensión 
+_**Impacto:**_ Estructura de código organizada en componentes independientes
 
-Respuesta: Programa responde en <1s
 
-Medida: Tiempo de ejecución para operaciones con números grandes
+# 4. Escenarios de Calidad
+* Escenario de Rendimiento
 
-### 2. Escenario de Disponibilidad
-Estímulo: Entrada inválida del usuario
+ _Estímulo: Usuario ingresa números de 10 dígito_
+ _Respuesta: Programa responde en <1s_
+ _Medida: Tiempo de ejecución para operaciones con números grandes_
 
-Respuesta: Muestra mensaje de error y continúa funcionando
+* Escenario de Disponibilidad
 
-Medida: 100% disponibilidad durante interacción
+_Estímulo: Entrada inválida del usuario_
+_Respuesta: Muestra mensaje de error y continúa funcionando_
+_Medida: 100% disponibilidad durante interacción_
 
-###  3. Escenario de Modificación
-Estímulo: Requerimiento para añadir operación de potencia
+ * Escenario de Modificación
 
-Respuesta: Nueva operación implementable en <15 minutos
-
-Medida: Tiempo requerido para implementación y pruebas
+_Estímulo: Requerimiento para añadir operación de potencia_
+_Respuesta: Nueva operación implementable en <15 minutos_
+_Medida: Tiempo requerido para implementación y pruebas_
 
 
 
-## Justificación de Decisiones Arquitectónicas
+#5. Justificación de Decisiones Arquitectónicas
 ### Enfoque modular:
 
-Operaciones encapsuladas en funciones independientes
+* Operaciones encapsuladas en funciones independientes
 
-Beneficios: Facilita mantenimiento y extensión
+* Beneficios: Facilita mantenimiento y extensión
 
 ### Validación de entradas:
 
-Implementación robusta para prevenir errores
+* Implementación robusta para prevenir errores
 
-Beneficios: Mayor estabilidad y experiencia de usuario
+* Beneficios: Mayor estabilidad y experiencia de usuario
 
 ### Manejo de errores:
 
-Captura de excepciones específicas
+* Captura de excepciones específicas
 
-Mensajes claros para el usuario
+* Mensajes claros para el usuario
 
-Beneficios: Mayor robustez del sistema
+* Beneficios: Mayor robustez del sistema
 
 ### Interfaz de usuario simple:
 
-Menú intuitivo y guiado
+* Menú intuitivo y guiado
 
-Beneficios: Reducción de curva de aprendizaje
+* Beneficios: Reducción de curva de aprendizaje
 
 ### Extensibilidad:
 
