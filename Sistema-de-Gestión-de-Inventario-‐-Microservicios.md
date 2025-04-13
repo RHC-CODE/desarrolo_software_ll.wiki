@@ -54,9 +54,8 @@ Sistema basado en microservicios para gestión de inventario con:
 **Para** reflejar los cambios correctamente
 
 
-# Atributos de Calidad y Requerimientos Arquitectónicamente Significativos (ASRs)
+## Atributos de Calidad y Requerimientos Arquitectónicamente Significativos (ASRs)
 
-## Atributos de Calidad
 
 ### 1. Mantenibilidad
 **Descripción:**  
@@ -70,11 +69,31 @@ El sistema está diseñado con una clara separación de responsabilidades entre 
 
 
 
-## Diagrama de Arquitectura
+# Diagrama UML del Sistema de Inventario
+
+## Diagrama de Componentes
 
 ```mermaid
-graph LR
-    A[Cliente] --> B[Servicio Productos]
-    B --> C[Servicio Cálculo]
-    B --> D[(JSON Storage)]
+graph TD
+    subgraph "Servicio de Productos (Node.js/TypeScript)"
+        A[Registrar Producto]
+        B[Actualizar Producto]
+        C[Consultar Producto]
+        D[(Almacenamiento\nproducts.json)]
+    end
 
+    subgraph "Servicio de Cálculo (Python)"
+        E[Calcular Valor Total]
+    end
+
+    A -->|HTTP POST| E
+    B -->|HTTP POST| E
+    A --> D
+    B --> D
+    C --> D
+
+    style A fill:#e8f5e9,stroke:#43a047
+    style B fill:#e8f5e9,stroke:#43a047
+    style C fill:#e8f5e9,stroke:#43a047
+    style D fill:#f3e5f5,stroke:#8e24aa
+    style E fill:#fff3e0,stroke:#fb8c00
