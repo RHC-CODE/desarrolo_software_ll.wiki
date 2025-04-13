@@ -69,9 +69,48 @@ El sistema está diseñado con una clara separación de responsabilidades entre 
 
 
 
-# Diagrama UML del Sistema de Inventario
 
-## Diagrama de Componentes
+
+
+## UML Explicación
+
+### Inicio del Proceso
+El sistema se activa cuando un cliente (aplicación frontend o herramienta como Postman) envía una solicitud HTTP al Servicio de Productos. Esta solicitud puede ser para registrar un nuevo producto, actualizar sus datos o consultar información existente. El servicio, desarrollado en Node.js/TypeScript, recibe y valida los parámetros obligatorios: nombre, código único, precio unitario y cantidad disponible.
+
+### Procesamiento de Operaciones Críticas
+Cuando la solicitud implica cambios en precio o cantidad (registro o actualización), el Servicio de Productos inicia un flujo especial: extrae el precio y cantidad, y realiza una petición HTTP POST al Servicio de Cálculo (Python). Este segundo servicio opera como un módulo independiente, cuyo único propósito es recibir estos dos valores, multiplicarlos (precio × cantidad), y devolver el valor total calculado en formato JSON.
+
+### Persistencia de Datos
+Con el valor total recibido, el Servicio de Productos construye o actualiza el objeto completo del producto, que incluye ahora el campo calculado. Este objeto se guarda en el archivo `products.json` mediante operaciones de escritura sincrónicas, que simulan una base de datos persistente. Para consultas, el servicio lee directamente este archivo sin involucrar al servicio de cálculo.
+
+### Comunicación y Sincronización
+La comunicación entre servicios sigue el protocolo REST:
+
+- **Endpoint**: `POST /calcular`
+- **Body de solicitud**: `{"precio": number, "cantidad": integer}`
+- **Respuesta**: `{"valorTotal": number}`
+- **Timeout configurado**: 1500ms para evitar bloqueos
+
+### Gestión de Errores
+Si el servicio de cálculo falla, el de productos registra el error en logs pero mantiene operativa la gestión básica de productos (sin cálculo de total). Implementa un patrón de reintento con backoff exponencial para las peticiones HTTP fallidas.
+
+### Contenerización y Despliegue
+Ambos servicios se ejecutan en contenedores Docker independientes pero conectados por una red bridge personalizada. El archivo `docker-compose.yml` define:
+
+- Variables de entorno específicas
+- Volúmenes para persistir el archivo JSON
+- Health checks para monitoreo
+- Política de reinicio automático
+
+## Ventajas Operativas
+Esta arquitectura permite actualizar el servicio de cálculo (por ejemplo, cambiar a fórmulas más complejas) sin afectar la gestión de productos. Durante picos de demanda, el servicio de cálculo puede escalarse horizontalmente sin modificar el servicio principal, gracias al balanceo de carga automático que provee Docker Swarm o Kubernetes.
+
+
+
+
+## Diagrama UML del Sistema de Inventario
+
+### Diagrama de Componentes
 
 ```mermaid
 graph TD
@@ -97,3 +136,5 @@ graph TD
     style C fill:#e8f5e9,stroke:#43a047
     style D fill:#f3e5f5,stroke:#8e24aa
     style E fill:#fff3e0,stroke:#fb8c00
+
+
